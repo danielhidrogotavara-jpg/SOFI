@@ -1,0 +1,99 @@
+body {
+    background-color: #fff0f3; /* Un fondo rosa extremadamente sutil y limpio */
+    font-family: 'Fredoka', sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.contenedor-principal {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px; /* Espacio entre el texto y el botón */
+}
+
+/* --- ANIMACIÓN DE ESCRITURA --- */
+.texto-maquina {
+    color: #ff4d6d; /* Color rosa encendido bonito */
+    font-size: 3.5rem; /* Tamaño enorme */
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 4px solid #ff4d6d; /* El cursor parpadeante */
+    
+    /* Pasos exactos para las letras (ajusta según los caracteres) y velocidad */
+    animation: 
+        escribiendo 3s steps(25) infinite alternate,
+        parpadeoCursor 0.8s step-end infinite;
+}
+
+/* El cuadro grande y centrado */
+.contenedor-boton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#btn-si {
+    background-color: #ff4d6d;
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.5rem; /* Botón gigante */
+    font-weight: bold;
+    padding: 25px 80px; /* Cuadro grande */
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 15px 30px rgba(255, 77, 109, 0.4);
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+#btn-si:hover {
+    transform: scale(1.1); /* Se hace un poquito más grande al pasar el mouse */
+    background-color: #ff758f;
+}
+
+#btn-si:active {
+    transform: scale(0.95);
+}
+
+/* Pantalla final */
+#pantalla-victoria {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #ff4d6d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.mensaje-victoria h2 {
+    color: white;
+    font-size: 4rem;
+    text-align: center;
+    margin: 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- LOGICA DE LAS ANIMACIONES CSS --- */
+@keyframes escribiendo {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes parpadeoCursor {
+    from, to { border-color: transparent; }
+    50% { border-color: #ff4d6d; }
+}
